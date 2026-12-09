@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 fraud-train = "fraud_detection.train:main"
+fraud-benchmark = "fraud_detection.harness:main"
 
 [build-system]
 requires = ["uv_build>=0.10,<0.11"]

@@ -16,6 +16,7 @@ Il progetto analizza le transazioni finanziarie per identificare pattern sospett
 ## 📂 Struttura della Repo
 - `src/fraud_detection/train.py`: training del modello (CLI `fraud-train`).
 - `src/fraud_detection/api.py`: API FastAPI (`/health`, `/predict`).
+- `src/fraud_detection/harness.py`: benchmark di detector su più contesti (CLI `fraud-benchmark`); usa `data.py`, `splits.py`, `detectors.py`, `metrics.py`.
 - `src/fraud_detection/config.py`: path di dati e modello (override con `DATA_DIR`, `MODEL_PATH`).
 - `tests/`: test dell'API.
 - `data/`: dataset (non versionato; es. `data/creditcard.csv` da Kaggle).
@@ -31,6 +32,7 @@ Il progetto analizza le transazioni finanziarie per identificare pattern sospett
 uv sync                      # crea .venv con dipendenze + dev
 uv run pre-commit install    # hook ruff + mypy
 uv run fraud-train           # addestra e salva models/fraud_model.joblib
+uv run fraud-benchmark       # confronta i detector su data/creditcard.csv -> results/
 uv run uvicorn fraud_detection.api:app --reload
 uv run pytest
 ```
