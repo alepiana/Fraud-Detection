@@ -17,11 +17,19 @@ dependencies = [
 fraud-train = "fraud_detection.train:main"
 fraud-benchmark = "fraud_detection.harness:main"
 
+[tool.uv]
+# benchmark: dipendenze di ricerca (isotree richiede un compilatore C++),
+# installate in locale e in CI ma escluse dall'immagine Docker dell'API.
+default-groups = ["dev", "benchmark"]
+
 [build-system]
 requires = ["uv_build>=0.10,<0.11"]
 build-backend = "uv_build"
 
 [dependency-groups]
+benchmark = [
+    "isotree>=0.6.1.post10",
+]
 dev = [
     "httpx>=0.28",
     "mypy>=1.19.1",

@@ -127,6 +127,9 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+benchmark = [
+    { name = "isotree" },
+]
 dev = [
     { name = "httpx" },
     { name = "mypy" },
@@ -146,6 +149,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+benchmark = [{ name = "isotree", specifier = ">=0.6.1.post10" }]
 dev = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "mypy", specifier = ">=1.19.1" },
@@ -217,6 +221,12 @@ sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2f
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
 ]
+
+[[package]]
+name = "isotree"
+version = "0.6.1.post10"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f5/84/814b03d669139d4d4d056cb2b4b571ae84b1d1622f6521ab13baf7ec2f59/isotree-0.6.1.post10.tar.gz", hash = "sha256:3429c22a9440e7a822c41cb58b2d4bd760a0944e38183b54af82afa6c2cada12", size = 299293, upload-time = "2026-06-21T12:33:24.62Z" }
 
 [[package]]
 name = "joblib"

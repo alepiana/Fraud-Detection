@@ -11,11 +11,11 @@ WORKDIR /app
 
 # Dipendenze in un layer separato: si ricostruisce solo se cambia il lockfile
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-project --no-cache
+RUN uv sync --frozen --no-default-groups --no-install-project --no-cache
 
 COPY README.md ./
 COPY src ./src
-RUN uv sync --frozen --no-dev --no-cache
+RUN uv sync --frozen --no-default-groups --no-cache
 
 RUN useradd --create-home appuser
 USER appuser
