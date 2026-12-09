@@ -1,22 +1,25 @@
-# Ambiente Virtuale (Fondamentale!)
+# Ambiente virtuale
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Cartelle specifiche di Mac
+# macOS
 .DS_Store
 
-# Modelli e Dati (Non si caricano file pesanti su GitHub)
-models/*.joblib
-data/*.csv
-data/*.parquet
+# Modelli e dati (file pesanti, non versionati)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
 
-# File di log e cronologia (quelli che vedevi prima)
+# Log e cronologia
 *.log
 .bash_history
 .zsh_history
 
-# UV e IDE
-.python-version
+# IDE
 .idea/
 .vscode/

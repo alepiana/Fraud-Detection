@@ -1,15 +1,11 @@
-version: '3.8'
-
 services:
   fraud-api:
-    build: 
-      context: .
-      dockerfile: Dockerfile
+    build: .
     container_name: fraud_detection_container
     ports:
       - "8000:8000"
     volumes:
-      - .:/app
+      - ./models:/app/models:ro
     environment:
-      - ENV=development
-    restart: always
+      - MODEL_PATH=/app/models/fraud_model.joblib
+    restart: unless-stopped

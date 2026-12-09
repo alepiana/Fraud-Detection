@@ -1,13 +1,21 @@
+# Hook locali via `uv run`: usano le stesse versioni di ruff/mypy bloccate in uv.lock,
+# così pre-commit, venv locale e CI applicano esattamente le stesse regole.
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.1.0 # Usa l'ultima versione
+  - repo: local
     hooks:
-      - id: ruff
-        args: [ --fix ] # Corregge automaticamente gli errori semplici
-      - id: ruff-format # Sostituisce Black (formatta il codice)
-
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.7.0
-    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
       - id: mypy
-        additional_dependencies: [pydantic, fastapi] # Importante per la tua API
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false

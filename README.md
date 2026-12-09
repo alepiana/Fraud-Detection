@@ -14,12 +14,31 @@ Il progetto analizza le transazioni finanziarie per identificare pattern sospett
 - **Qualità del Codice:** Ruff (Linting), Mypy (Static Typing), Pre-commit
 
 ## 📂 Struttura della Repo
-- `src/train.py`: Script per l'addestramento del modello.
-- `src/main.py`: API server per le predizioni.
-- `models/`: Contiene il modello addestrato (.joblib).
-- `Dockerfile` & `docker-compose.yml`: Configurazione per il deploy.
+- `src/fraud_detection/train.py`: training del modello (CLI `fraud-train`).
+- `src/fraud_detection/api.py`: API FastAPI (`/health`, `/predict`).
+- `src/fraud_detection/config.py`: path di dati e modello (override con `DATA_DIR`, `MODEL_PATH`).
+- `tests/`: test dell'API.
+- `data/`: dataset (non versionato; es. `data/creditcard.csv` da Kaggle).
+- `models/`: modelli addestrati (non versionati).
 
 ## 🚦 Come Iniziare
 
 ### Prerequisiti
-Assicurati di avere installato `uv` e `Docker`.
+`uv` e Docker.
+
+### Sviluppo locale
+```bash
+uv sync                      # crea .venv con dipendenze + dev
+uv run pre-commit install    # hook ruff + mypy
+uv run fraud-train           # addestra e salva models/fraud_model.joblib
+uv run uvicorn fraud_detection.api:app --reload
+uv run pytest
+```
+
+### Docker
+Il modello non è incluso nell'immagine: va addestrato prima e viene montato da `./models`.
+```bash
+uv run fraud-train
+docker compose up --build
+curl localhost:8000/health
+```
